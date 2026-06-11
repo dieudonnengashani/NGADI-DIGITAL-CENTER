@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGADI DIGITAL CENTER - Le numérique au service de vos besoins</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- VARIABLES ET THÈME --- */
+        :root {
+            --primary: #00d2ff;
+            --secondary: #0066ff;
+            --dark-bg: #0a0f1d;
+            --card-bg: #131c33;
+            --text-light: #ffffff;
+            --text-gray: #a5b4fc;
+            --pure-white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        /* --- RESET & BASES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(10, 15, 29, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--pure-white), var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at top right, rgba(0, 102, 255, 0.15), transparent), 
+                        radial-gradient(circle at bottom left, rgba(0, 210, 255, 0.05), transparent);
+            padding-top: 100px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            color: var(--pure-white);
+            box-shadow: 0 4px 15px rgba(0, 102, 255, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 210, 255, 0.6);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--pure-white);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(0, 210, 255, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* Illustration Tech avec CSS Moderne */
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tech-composition {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(0,102,255,0.1), rgba(0,210,255,0.05));
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .tech-composition i {
+            font-size: 8rem;
+            color: var(--primary);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .tech-icon-floating {
+            position: absolute;
+            color: var(--secondary);
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* --- A PROPOS --- */
+        .about {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .about-text p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .about-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            border-left: 3px solid var(--primary);
+        }
+
+        /* --- SERVICES --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 210, 255, 0.1), transparent);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 210, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.1);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- GALERIE --- */
+        .gallery {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        #image{
+            opacity: 7;
+        }
+
+        /* Placeholders designs stylisés en CSS à la place d'images externes */
+        .gallery-bg {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            color: rgba(255,255,255,0.2);
+            transition: var(--transition);
+        }
+
+        .bg-g1 { background: linear-gradient(135deg, #1e3a8a, #0f172a); }
+        .bg-g2 { background: linear-gradient(135deg, #0369a1, #0f172a); }
+        .bg-g3 { background: linear-gradient(135deg, #1d4ed8, #0a0f1d); }
+        .bg-g4 { background: linear-gradient(135deg, #0f766e, #0f172a); }
+        .bg-g5 { background: linear-gradient(135deg, #4338ca, #0a0f1d); }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(10, 15, 29, 0.95), rgba(10, 15, 29, 0.4));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 30px;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            bottom: 0;
+        }
+
+        .gallery-item:hover .gallery-bg {
+            transform: scale(1.1);
+            color: var(--primary);
+        }
+
+        .gallery-overlay h4 {
+            font-size: 1.2rem;
+            color: var(--pure-white);
+            margin-bottom: 5px;
+        }
+
+        .gallery-overlay p {
+            color: var(--primary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- POURQUOI NOUS CHOISIR --- */
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255,255,255,0.01);
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: var(--transition);
+        }
+
+        .why-card:hover {
+            background: var(--card-bg);
+            border-color: rgba(0, 210, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .why-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 210, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin: 0 auto 20px;
+        }
+
+        .why-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .why-card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* --- TEMOIGNAGES --- */
+        .testimonials {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            font-size: 2.5rem;
+            color: rgba(0, 210, 255, 0.1);
+        }
+
+        .stars {
+            color: #ffc107;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-card p {
+            color: var(--text-gray);
+            font-style: italic;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .client-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            color: white;
+        }
+
+        .client-details h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .client-details span {
+            font-size: 0.8rem;
+            color: var(--primary);
+        }
+
+        /* --- CONTACT --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 50px;
+        }
+
+        .contact-info-side {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .contact-method i {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .contact-method h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .contact-method p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .contact-form-side {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(10, 15, 29, 0.7);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: var(--pure-white);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.2);
+        }
+
+        textarea.form-control {
+            resize: none;
+            height: 140px;
+        }
+
+        .map-container {
+            grid-column: span 2;
+            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-top: 20px;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #111827, #1f2937);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-gray);
+            gap: 15px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #050811;
+            padding: 70px 0 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-about p {
+            color: var(--text-gray);
+            margin-top: 15px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+            color: var(--pure-white);
+        }
+
+        .social-icon:hover {
+            background: var(--primary);
+            color: var(--dark-bg);
+            transform: translateY(-3px);
+        }
+
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-links h4::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 2px;
+            background: var(--primary);
+            margin-top: 8px;
+        }
+
+        .footer-links ul { flex-direction: column;}
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            .hero-grid, .about-content, .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .hero-content {
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .map-container {
+                grid-column: span 1;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 73px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 73px);
+                background: var(--dark-bg);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 50px;
+                transition: var(--transition);
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid solid fa-cubes-technological"></i> NGADI DIGITAL CENTER
+            </a>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="nav-list">
+                <li><a href="#" class="nav-link active">Accueil</a></li>
+                <li><a href="#about" class="nav-link">À Propos</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#gallery" class="nav-link">Galerie</a></li>
+                <li><a href="#why-us" class="nav-link">Pourquoi Nous</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Bienvenue chez <br><span>NGADI DIGITAL CENTER</span></h1>
+                <p class="hero-subtitle">Votre partenaire de confiance en services informatiques et solutions digitales. Le numérique au service de vos besoins.</p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">Nos Services</a>
+                    <a href="#contact" class="btn btn-secondary">Nous Contacter</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="tech-composition">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <!-- Icônes flottantes décoratives -->
+                    <i class="fa-solid fa-print tech-icon-floating" style="top: 20%; left: 20%; font-size: 1rem;"></i>
+                    <i class="fa-solid fa-palette tech-icon-floating" style="bottom: 20%; right: 20%; font-size: 1rem;"></i>
+                    <i class="fa-solid fa-network-wired tech-icon-floating" style="top: 30%; right: 15%; font-size: 1.8rem;"></i>
+                    <i class="#" style="top: 0%; right: 5%; font-size: 1rem;"><img src="NGADIPNG.png" wght="10" height="10"></i>   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section class="about" id="about">
+        <div class="container about-content">
+            <div class="about-text">
+                <h3>Qui sommes-nous ?</h3>
+                <p><strong>NGADI DIGITAL CENTER</strong> accompagne particuliers, étudiants, entreprises et organisations avec des solutions numériques rapides, fiables et professionnelles.</p>
+                <p>Nous mettons notre expertise technologique au service de la concrétisation de vos projets professionnels, administratifs et créatifs.</p>
+                <div class="about-features">
+                    <div class="about-feature-item"><i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> Rapidité</div>
+                    <div class="about-feature-item"><i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> Fiabilité</div>
+                    <div class="about-feature-item"><i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> Innovation</div>
+                    <div class="about-feature-item"><i class="fa-solid fa-circle-check" style="color: var(--primary);"></i> Précision</div>
+                </div>
+            </div>
+            <div class="about-stats-design" style="background: var(--card-bg); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05)">
+                <h4 style="font-size: 1.4rem; margin-bottom: 20px; color: #fff;">Nos Domaines de Prédilection</h4>
+                <p style="color: var(--text-gray); font-size: 0.95rem; margin-bottom: 15px;"><i class="fa-solid fa-microchip" style="margin-right: 10px; color: var(--primary);"></i> Infrastructure informatique et maintenance système.</p>
+                <p style="color: var(--text-gray); font-size: 0.95rem; margin-bottom: 15px;"><i class="fa-solid fa-pen-nib" style="margin-right: 10px; color: var(--primary);"></i> Identité visuelle, branding et création graphique de haut niveau.</p>
+                <p style="color: var(--text-gray); font-size: 0.95rem;"><i class="fa-solid fa-file-invoice" style="margin-right: 10px; color: var(--primary);"></i> Gestion administrative, traitement de texte avancé et services bureautiques complets.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">Nos Services</h2>
+            <div class="services-grid">
+                
+                <!-- Carte 1 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-laptop-medical"></i></div>
+                    <h3>Maintenance informatique</h3>
+                    <p>Diagnostic, réparation, optimisation système et assistance technique pour vos parcs informatiques et ordinateurs personnels.</p>
+                </div>
+
+                <!-- Carte 2 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-keyboard"></i></div>
+                    <h3>Saisie des documents</h3>
+                    <p>Saisie rapide, précise et mise en page impeccable de vos rapports, mémoires, lettres et documents administratifs.</p>
+                </div>
+
+                <!-- Carte 3 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-copy"></i></div>
+                    <h3>Scan & Photocopie</h3>
+                    <p>Numérisation haute définition et duplication de vos documents papier en toute sécurité et avec une netteté absolue.</p>
+                </div>
+
+                <!-- Carte 4 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-print"></i></div>
+                    <h3>Impression professionnelle</h3>
+                    <p>Impressions de haute qualité, en couleur comme en noir et blanc, sur différents formats et types de papier adaptés.</p>
+                </div>
+
+                <!-- Carte 5 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-palette"></i></div>
+                    <h3>Design graphique</h3>
+                    <p>Création visuelle percutante pour vos supports marketing : affiches, flyers, cartes de visite, et maquettes numériques.</p>
+                </div>
+
+                <!-- Carte 6 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-bezier-curve"></i></div>
+                    <h3>Création de logos</h3>
+                    <p>Conception de logos professionnels uniques, modernes et vectorisés pour donner une identité forte à votre marque.</p>
+                </div>
+
+                <!-- Carte 7 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-file-user"></i></div>
+                    <h3>Mise en page & CV</h3>
+                    <p>Rédaction, restructuration et design moderne de votre Curriculum Vitae pour capter instantanément l'attention des recruteurs.</p>
+                </div>
+
+                <!-- Carte 8 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-earth-africa"></i></div>
+                    <h3>Services digitaux</h3>
+                    <p>Accompagnement en ligne complet, configuration d'outils cloud, créations numériques et solutions tech sur-mesure.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section class="gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Notre Galerie</h2>
+            <div class="gallery-grid">
+                
+                <div class="gallery-item">
+                    <div class="gallery-bg bg-g1"><i class="fa-solid fa-laptop"></i><img id="image" src="ORDINATEUR DE MARQUE.jpg" wght="50" height="50"></div>
+                    <div class="gallery-overlay">
+                        <p>Matériel informatique</p>
+                        <h4>Ordinateurs Haute Performance et les différentes accessoir de l'ordinateur</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-bg bg-g2"><i class="fa-solid fa-print"></i><img id="image" src="IMPRESSION.jpg" wght="50" height="50"></div>
+                    <div class="gallery-overlay">
+                        <p>Production</p>
+                        <h4>Imprimantes & Scanners Pro: une impression de bonne qualité et un scan professionnelle</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-bg bg-g3"><i class="fa-solid fa-wand-magic-sparkles"></i><img id="image" src="DESIGN.jpg" wght="50" height="50"></div>
+                    <div class="gallery-overlay">
+                        <p>Design Graphique</p>
+                        <h4>Travaux de Design Créatifs: conceptions de vos logos, invitation de mariage...</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-bg bg-g4"><i class="fa-solid fa-id-card"></i><img id="image" src="BRADING.jpg" wght="50" height="50"></div>
+                    <div class="gallery-overlay">
+                        <p>Branding</p>
+                        <h4>Logos & Identités Visuelles</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-bg bg-g5"><i class="fa-solid fa-desktop"></i><img src="TRAVAIL.jpg" wght="50" height="50"></div>
+                    <div class="gallery-overlay">
+                        <p>Infrastructure</p>
+                        <h4>Espace de Travail Numérique: un espace de travail plus calme avec une connexion à haut début</h4>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- POURQUOI NOUS CHOISIR -->
+    <section class="why-us" id="why-us">
+        <div class="container">
+            <h2 class="section-title">Pourquoi Nous Choisir ?</h2>
+            <div class="why-grid">
+                
+                <div class="why-card">
+                    <div class="why-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Service rapide</h3>
+                    <p>Nous comprenons vos urgences. Vos demandes sont traitées dans les plus brefs délais sans compromis.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon"><i class="fa-solid fa-award"></i></div>
+                    <h3>Qualité professionnelle</h3>
+                    <p>Un rendu soigné, précis et conforme à vos standards professionnels les plus exigeants.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon"><i class="fa-solid fa-tags"></i></div>
+                    <h3>Prix abordables</h3>
+                    <p>Des tarifs transparents, compétitifs et adaptés à tous les budgets (étudiants, pros, PME).</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon"><i class="fa-solid fa-headset"></i></div>
+                    <h3>Assistance clientèle</h3>
+                    <p>Une équipe chaleureuse, à l'écoute et prête à vous conseiller tout au long de votre projet.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon"><i class="fa-solid fa-microchip"></i></div>
+                    <h3>Équipements modernes</h3>
+                    <p>Nous utilisons des technologies et logiciels de pointe pour garantir d'excellents résultats.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- TEMOIGNAGES -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Témoignages Clients</h2>
+            <div class="testimonials-grid">
+                
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-right"></i></div>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"J'ai fait concevoir le logo de ma centre de formation Professionnelle et imprimer mes flyers et affiche de publicité chez NGADI DIGITAL CENTER. Le résultat est tout simplement magnifique, et l'équipe est ultra-réactive !"</p>
+                    <div class="client-info">
+                        <div class="client-avatar"><img src="TOUT DIEU.jpg" style="border-radius: 50px;"></div>
+                        <div class="client-details">
+                            <h4>CFP TOUT DIEU</h4>
+                            <span>Entrepreneure</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-right"></i></div>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"Mon ordinateur portable ne s'allumait plus à quelques jours de la remise de mon mémoire. La maintenance de NGADI a réglé le problème et sauvé mes données en un temps record."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">VK</div>
+                        <div class="client-details">
+                            <h4>Victoire Kilosho</h4>
+                            <span>Étudiant en Informatique</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="quote-icon"><i class="fa-solid fa-quote-right"></i></div>
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <p>"Un centre informatique d'un professionnalisme rare. Qualité d'impression parfaite pour les rapports de notre organisation, et la mise en page est toujours soignée."</p>
+                    <div class="client-info">
+                        <div class="client-avatar"><img src="RH.jpg" style="border-radius: 50px;"></div>
+                        <div class="client-details">
+                            <h4>Sarah Kavira</h4>
+                            <span>Responsable RH (ONG)</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Nous Contacter</h2>
+            <div class="contact-grid">
+                
+                <div class="contact-info-side">
+                    <div class="contact-method">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h4>Téléphone</h4>
+                            <p>+243 990 296 751</p>
+                            <p>+243 903 410 732</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-method" style="border-color: rgba(37, 211, 102, 0.3);">
+                        <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
+                        <div>
+                            <h4>WhatsApp</h4>
+                            <p>+243 990 296 751</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <i class="fa-solid fa-envelope"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>ngashanibwira1999@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-method">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h4>Adresse</h4>
+                            <p>Avenue NJILI I, Quartier Mugunga, Commune de KARISIMBI, Ville de Goma</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-side">
+                    <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Message envoyé avec succès à NGADI DIGITAL CENTER !');">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Votre Nom Complet" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Votre Adresse Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Sujet" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Votre Message..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; border: none;">Envoyer le Message</button>
+                    </form>
+                </div>
+
+                <!-- Intégration de la carte stylisée (Simulée proprement) -->
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fa-solid fa-map-location-dot" style="font-size: 3rem; color: var(--primary);"></i>
+                        <p style="font-weight: 500;">Carte Google Maps Intégrée</p>
+                        <span style="font-size: 0.85rem; color: rgba(255,255,255,0.4);">Zone opérationnelle de NGADI DIGITAL CENTER</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-about">
+                <a href="#" class="logo"><i class="fa-solid fa-cubes-technological"></i> NGADI DIGITAL CENTER</a>
+                <p>Le numérique au service de vos besoins. Votre partenaire technologique au quotidien pour toutes solutions informatiques, graphiques et bureautiques.</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/profile.php?id=61590384984897" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Nos Services</h4>
+                <ul>
+                    <li><a href="#services">Maintenance Informatique</a></li>
+                    <li><a href="#services">Design Graphique & Logos</a></li>
+                    <li><a href="#services">Impression & Photocopie</a></li>
+                    <li><a href="#services">Saisie & Secrétariat</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Liens Rapides</h4>
+                <ul>
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#about">À Propos</a></li>
+                    <li><a href="#why-us">Pourquoi Nous</a></li>
+                    <li><a href="#contact">Contactez-nous</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 NGADI DIGITAL CENTER. Tous droits réservés. Conçu avec passion pour le numérique.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVITÉ (MENU RESPONSIVE & NAVIGATION) -->
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        // Toggle Menu Mobile
+        mobileMenu.addEventListener('click', () => {
+            navList.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            if(navList.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Fermer le menu lors du clic sur un lien & gestion classe active
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navList.classList.remove('active');
+                mobileMenu.querySelector('i').classList.remove('fa-xmark');
+                mobileMenu.querySelector('i').classList.add('fa-bars');
+                
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
